@@ -14,15 +14,20 @@ RUN pip install --no-cache-dir \
     huggingface_hub \
     datasets
 
+# Create necessary directories with proper permissions
+RUN mkdir -p /app/data /app/hf_cache /tmp/hf_cache && \
+    chmod -R 777 /app/data /app/hf_cache /tmp/hf_cache
+
+# Set HuggingFace cache directory to writable location
+ENV HF_HOME=/tmp/hf_cache
+ENV HUGGINGFACE_HUB_CACHE=/tmp/hf_cache
+
 # Copy sync scripts
 COPY sync_storage.py /app/sync_storage.py
 COPY start_with_sync.sh /start.sh
 
 # Make scripts executable
 RUN chmod +x /app/sync_storage.py /start.sh
-
-# Create data directory
-RUN mkdir -p /app/data
 
 # Set working directory
 WORKDIR /app

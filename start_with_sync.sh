@@ -7,12 +7,25 @@ export DATA_DIR="${DATA_DIR:-/app/data}"
 export HF_STORAGE_REPO="${HF_STORAGE_REPO:-your-username/open-webui-storage}"
 export SYNC_INTERVAL="${SYNC_INTERVAL:-300}"  # 5 minutes
 
+# Set HuggingFace cache to writable location
+export HF_HOME="/tmp/hf_cache"
+export HUGGINGFACE_HUB_CACHE="/tmp/hf_cache"
+
 echo "Starting Open WebUI with HF Dataset persistence..."
 echo "Data directory: $DATA_DIR"
 echo "HF Repository: $HF_STORAGE_REPO"
+echo "HF Cache: $HF_HOME"
 
-# Create data directory
-mkdir -p "$DATA_DIR"
+# Create directories with proper permissions
+mkdir -p "$DATA_DIR" "$HF_HOME"
+chmod -R 777 "$DATA_DIR" "$HF_HOME"
+
+# Check if HF_TOKEN is set
+if [ -z "$HF_TOKEN" ]; then
+    echo "Warning: HF_TOKEN not set. Sync functionality will be limited."
+else
+    echo "HF_TOKEN is set, proceeding with sync..."
+fi
 
 # Download existing data on startup
 echo "Syncing data from Hugging Face..."
@@ -23,8 +36,10 @@ cleanup() {
     echo "Shutting down gracefully..."
     
     # Upload final data state
-    echo "Uploading final data state..."
-    python3 /app/sync_storage.py upload
+    if [ -n "$HF_TOKEN" ]; then
+        echo "Uploading final data state..."
+        python3 /app/sync_storage.py upload
+    fi
     
     # Kill background processes
     kill $SYNC_PID 2>/dev/null || true
@@ -38,11 +53,18 @@ trap cleanup SIGTERM SIGINT
 
 # Background sync function
 background_sync() {
-    while true; do
-        sleep $SYNC_INTERVAL
-        echo "Periodic sync to Hugging Face..."
-        python3 /app/sync_storage.py upload
-    done
+    if [ -n "$HF_TOKEN" ]; then
+        while true; do
+            sleep $SYNC_INTERVAL
+            echo "Periodic sync to Hugging Face..."
+            python3 /app/sync_storage.py upload
+        done
+    else
+        echo "Skipping background sync - no HF_TOKEN"
+        while true; do
+            sleep 3600  # Just sleep if no token
+        done
+    fi
 }
 
 # Start background sync
@@ -54,7 +76,6 @@ echo "Starting Open WebUI..."
 
 # Set environment variables for Open WebUI
 export WEBUI_SECRET_KEY="${WEBUI_SECRET_KEY:-$(openssl rand -hex 32)}"
-export DATA_DIR="$DATA_DIR"
 
 # Start Open WebUI in background
 /app/backend/start.sh &

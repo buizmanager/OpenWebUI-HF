@@ -3,41 +3,58 @@ import os
 import shutil
 import json
 from pathlib import Path
-from huggingface_hub import HfApi, Repository, login
+from huggingface_hub import HfApi
 import tarfile
 import tempfile
 
 class HFStorageSync:
     def __init__(self, repo_id, token=None, data_dir="/app/data"):
-        self.repo_id = repo_id  # e.g., "username/open-webui-storage"
+        self.repo_id = repo_id
         self.data_dir = Path(data_dir)
-        self.api = HfApi()
+        self.token = token
         
-        if token:
-            login(token=token)
+        # Initialize API with token directly (avoid login() which saves to disk)
+        self.api = HfApi(token=token)
     
     def download_data(self):
         """Download and extract data from HF dataset repo"""
         try:
             print("Downloading data from Hugging Face...")
             
-            # Download the data archive
-            file_path = self.api.hf_hub_download(
-                repo_id=self.repo_id,
-                filename="data.tar.gz",
-                repo_type="dataset"
-            )
+            # Check if repo exists first
+            try:
+                repo_info = self.api.repo_info(repo_id=self.repo_id, repo_type="dataset")
+                print(f"Found repository: {self.repo_id}")
+            except Exception as e:
+                print(f"Repository {self.repo_id} not found or not accessible: {e}")
+                print("Creating empty data directory...")
+                self.data_dir.mkdir(parents=True, exist_ok=True)
+                return
             
-            # Extract to data directory
-            self.data_dir.mkdir(parents=True, exist_ok=True)
-            
-            with tarfile.open(file_path, 'r:gz') as tar:
-                tar.extractall(self.data_dir)
-            
-            print(f"Data extracted to {self.data_dir}")
+            # Try to download the data archive
+            try:
+                file_path = self.api.hf_hub_download(
+                    repo_id=self.repo_id,
+                    filename="data.tar.gz",
+                    repo_type="dataset",
+                    token=self.token
+                )
+                
+                # Extract to data directory
+                self.data_dir.mkdir(parents=True, exist_ok=True)
+                
+                with tarfile.open(file_path, 'r:gz') as tar:
+                    tar.extractall(self.data_dir)
+                
+                print(f"Data extracted to {self.data_dir}")
+                
+            except Exception as e:
+                print(f"No data.tar.gz found in repository: {e}")
+                print("Starting with empty data directory...")
+                self.data_dir.mkdir(parents=True, exist_ok=True)
             
         except Exception as e:
-            print(f"No existing data found or error downloading: {e}")
+            print(f"Error during download: {e}")
             self.data_dir.mkdir(parents=True, exist_ok=True)
     
     def upload_data(self):
@@ -45,11 +62,15 @@ class HFStorageSync:
         try:
             print("Uploading data to Hugging Face...")
             
+            if not self.data_dir.exists() or not any(self.data_dir.iterdir()):
+                print("No data to upload")
+                return
+            
             # Create temporary archive
             with tempfile.NamedTemporaryFile(suffix='.tar.gz', delete=False) as tmp:
                 with tarfile.open(tmp.name, 'w:gz') as tar:
-                    if self.data_dir.exists():
-                        tar.add(self.data_dir, arcname='.')
+                    for item in self.data_dir.iterdir():
+                        tar.add(item, arcname=item.name)
                 
                 # Upload to HF
                 self.api.upload_file(
@@ -57,7 +78,8 @@ class HFStorageSync:
                     path_in_repo="data.tar.gz",
                     repo_id=self.repo_id,
                     repo_type="dataset",
-                    commit_message="Update Open WebUI data"
+                    commit_message="Update Open WebUI data",
+                    token=self.token
                 )
                 
                 # Clean up
@@ -74,6 +96,9 @@ def main():
     repo_id = os.getenv("HF_STORAGE_REPO", "your-username/open-webui-storage")
     token = os.getenv("HF_TOKEN")
     data_dir = os.getenv("DATA_DIR", "/app/data")
+    
+    if not token:
+        print("Warning: HF_TOKEN not set, operations may fail")
     
     sync = HFStorageSync(repo_id, token, data_dir)
     
