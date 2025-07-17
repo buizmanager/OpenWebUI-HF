@@ -14,9 +14,15 @@ RUN pip install --no-cache-dir \
     huggingface_hub \
     datasets
 
-# Set HuggingFace cache directory to tmp (usually writable)
+# Set all cache directories to /tmp (writable)
 ENV HF_HOME=/tmp/hf_cache
 ENV HUGGINGFACE_HUB_CACHE=/tmp/hf_cache
+ENV TRANSFORMERS_CACHE=/tmp/hf_cache
+ENV SENTENCE_TRANSFORMERS_HOME=/tmp/hf_cache
+
+# Override Open WebUI cache directories
+ENV DATA_DIR=/tmp/open-webui-data
+ENV STATIC_DIR=/tmp/static
 
 # Copy sync scripts
 COPY sync_storage.py /app/sync_storage.py

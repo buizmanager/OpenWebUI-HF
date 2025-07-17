@@ -2,22 +2,34 @@
 
 set -e
 
-# Use /tmp for all writable data (usually works in restricted environments)
+# Use /tmp for all writable data
 export DATA_DIR="/tmp/open-webui-data"
-export HF_STORAGE_REPO="${HF_STORAGE_REPO:-your-username/open-webui-storage}"
+export HF_STORAGE_REPO="${HF_STORAGE_REPO:-nxdev-org/open-webui-storage}"
 export SYNC_INTERVAL="${SYNC_INTERVAL:-300}"
 
-# Set HuggingFace cache to tmp
+# Set all HuggingFace and cache directories to /tmp
 export HF_HOME="/tmp/hf_cache"
 export HUGGINGFACE_HUB_CACHE="/tmp/hf_cache"
+export TRANSFORMERS_CACHE="/tmp/hf_cache"
+export SENTENCE_TRANSFORMERS_HOME="/tmp/hf_cache"
+
+# Override Open WebUI environment variables
+export STATIC_DIR="/tmp/static"
+export UPLOAD_DIR="/tmp/uploads"
 
 echo "Starting Open WebUI with HF Dataset persistence..."
 echo "Data directory: $DATA_DIR"
 echo "HF Repository: $HF_STORAGE_REPO"
 echo "HF Cache: $HF_HOME"
 
-# Create directories in /tmp (usually writable)
-mkdir -p "$DATA_DIR" "$HF_HOME"
+# Create all necessary directories
+mkdir -p "$DATA_DIR" "$HF_HOME" "$STATIC_DIR" "$UPLOAD_DIR"
+
+# Copy static files to writable location
+if [ -d "/app/backend/open_webui/static" ]; then
+    echo "Copying static files to writable location..."
+    cp -r /app/backend/open_webui/static/* "$STATIC_DIR/" 2>/dev/null || true
+fi
 
 # Test write permissions
 if touch "$DATA_DIR/test" 2>/dev/null; then
@@ -78,7 +90,7 @@ background_sync() {
 background_sync &
 SYNC_PID=$!
 
-# Start Open WebUI with custom data directory
+# Start Open WebUI
 echo "Starting Open WebUI..."
 
 # Set environment variables for Open WebUI
