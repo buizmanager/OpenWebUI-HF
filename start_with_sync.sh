@@ -2,12 +2,12 @@
 
 set -e
 
-# Configuration
-export DATA_DIR="${DATA_DIR:-/app/data}"
+# Use /tmp for all writable data (usually works in restricted environments)
+export DATA_DIR="/tmp/open-webui-data"
 export HF_STORAGE_REPO="${HF_STORAGE_REPO:-your-username/open-webui-storage}"
-export SYNC_INTERVAL="${SYNC_INTERVAL:-300}"  # 5 minutes
+export SYNC_INTERVAL="${SYNC_INTERVAL:-300}"
 
-# Set HuggingFace cache to writable location
+# Set HuggingFace cache to tmp
 export HF_HOME="/tmp/hf_cache"
 export HUGGINGFACE_HUB_CACHE="/tmp/hf_cache"
 
@@ -16,9 +16,16 @@ echo "Data directory: $DATA_DIR"
 echo "HF Repository: $HF_STORAGE_REPO"
 echo "HF Cache: $HF_HOME"
 
-# Create directories with proper permissions
+# Create directories in /tmp (usually writable)
 mkdir -p "$DATA_DIR" "$HF_HOME"
-chmod -R 777 "$DATA_DIR" "$HF_HOME"
+
+# Test write permissions
+if touch "$DATA_DIR/test" 2>/dev/null; then
+    rm "$DATA_DIR/test"
+    echo "Data directory is writable"
+else
+    echo "Warning: Data directory may not be writable"
+fi
 
 # Check if HF_TOKEN is set
 if [ -z "$HF_TOKEN" ]; then
@@ -62,7 +69,7 @@ background_sync() {
     else
         echo "Skipping background sync - no HF_TOKEN"
         while true; do
-            sleep 3600  # Just sleep if no token
+            sleep 3600
         done
     fi
 }
@@ -71,7 +78,7 @@ background_sync() {
 background_sync &
 SYNC_PID=$!
 
-# Start Open WebUI
+# Start Open WebUI with custom data directory
 echo "Starting Open WebUI..."
 
 # Set environment variables for Open WebUI

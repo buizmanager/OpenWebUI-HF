@@ -14,11 +14,7 @@ RUN pip install --no-cache-dir \
     huggingface_hub \
     datasets
 
-# Create necessary directories with proper permissions
-RUN mkdir -p /app/data /app/hf_cache /tmp/hf_cache && \
-    chmod -R 777 /app/data /app/hf_cache /tmp/hf_cache
-
-# Set HuggingFace cache directory to writable location
+# Set HuggingFace cache directory to tmp (usually writable)
 ENV HF_HOME=/tmp/hf_cache
 ENV HUGGINGFACE_HUB_CACHE=/tmp/hf_cache
 
