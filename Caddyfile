@@ -1,0 +1,19 @@
+:7860 {
+	handle_path /8085/* {
+		reverse_proxy localhost:8085
+	}
+	# https://github.com/justlovemaki/AIClient-2-API
+	handle_path /apiv1/* {
+		reverse_proxy localhost:3000
+	}
+	# https://github.com/waxz/gemini-cli-openai
+	handle_path /apiv2/* {
+		reverse_proxy localhost:8787
+	}
+	handle_path /apiv3/* {
+		reverse_proxy localhost:8000
+	}
+	# openweb-ui
+	reverse_proxy localhost:8080
+
+}
