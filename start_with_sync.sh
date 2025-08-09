@@ -30,7 +30,19 @@ curl -LsSf https://astral.sh/uv/install.sh |  env UV_UNMANAGED_INSTALL="/tmp/bin
 export PATH="/tmp/bin:$PATH"
 
 # set nvm cache directory
-export NPM_CONFIG_CACHE=/tmp/.npm_cache 
+export NPM_CONFIG_CACHE=/tmp/.npm_cache
+export XDG_CONFIG_HOME=/tmp/.config
+# <--- ADD THIS LINE for Caddy's config
+export XDG_DATA_HOME=/tmp/.local/share
+# <--- ADD THIS LINE for Caddy's data/locks (equivalent to ~/.local/share)
+
+# Ensure the custom config and data directories exist and are writable
+# These will be created by 'appuser' if `USER appuser` is active, or by root if before.
+# Since they are in /tmp, 'appuser' will have write permissions regardless if created by root.
+mkdir -p ${XDG_CONFIG_HOME}/caddy \
+           ${XDG_DATA_HOME}/caddy/locks
+
+
 
 
 # Ensure the custom cache directory exists for npm (though /tmp generally is fine)
@@ -181,7 +193,7 @@ MYSQL_PORT=${MYSQL_PORT}
 MYSQL_USER=${MYSQL_USER}
 MYSQL_PASSWORD=${MYSQL_PASSWORD}
 MYSQL_DATABASE=${MYSQL_DATABASE}
-API_KEYS=["${GEMINI_API_KEYS}"]
+API_KEYS=${GEMINI_API_KEYS}
 ALLOWED_TOKENS=["${REQUIRED_API_KEY}"]
 AUTH_TOKEN=${REQUIRED_API_KEY}
 # For Vertex AI Platform API Keys
