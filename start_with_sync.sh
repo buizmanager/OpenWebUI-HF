@@ -304,7 +304,7 @@ ${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.l -e GEMINI_AUTH_ENC_PASS  
 cd /tmp/Gemini-CLI-2-API && npm install && node src/api-server.js &
 cd /tmp/gemini-balance && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload &
 cd /tmp/gemini-cli-openai && npm i
-cp /tmp/gemini-cli-openai/.dev.var.x /tmp/gemini-cli-openai/.dev.vars
+cp /tmp/gemini-cli-openai/.dev.var.j /tmp/gemini-cli-openai/.dev.vars
 echo "check /tmp/gemini-cli-openai/.dev.vars"
 cat /tmp/gemini-cli-openai/.dev.vars
 cd /tmp/gemini-cli-openai && npx wrangler dev --port 8881 --host 0.0.0.0 &
