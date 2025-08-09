@@ -64,7 +64,7 @@ ENV DATA_DIR=/tmp/open-webui-data
 ENV STATIC_DIR=/tmp/static
 
 # Copy sync scripts
-COPY --chown=appuser:appuser ./.sync_storage.py ${HOME}/sync_storage.py
+COPY --chown=appuser:appuser ./sync_storage.py ${HOME}/sync_storage.py
 COPY --chown=appuser:appuser ./start_with_sync.sh ${HOME}/start_with_sync.sh
 
 
@@ -78,7 +78,7 @@ COPY --chown=appuser:appuser ./crypt.sh ${HOME}/crypt.sh
 COPY --chown=appuser:appuser ./gemini ${HOME}/gemini
 
 # Make scripts executable
-RUN chmod +x ${HOME}/sync_storage.py ${HOME}/start_with_sync.sh ${HOME}/add_bash_util.sh ${HOME}/crypt.sh
+RUN chmod +x ${HOME}/*.py  ${HOME}/*.sh
 
 # Expose ports
 
