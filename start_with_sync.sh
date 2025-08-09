@@ -25,7 +25,8 @@ echo "HF Cache: $HF_HOME"
 # insytall uv, custom installer
 mkdir -p /tmp/bin
 curl -LsSf https://astral.sh/uv/install.sh |  env UV_UNMANAGED_INSTALL="/tmp/bin" sh
-source /tmp/bin/env
+#source /tmp/bin/env
+export PATH="/tmp/bin:$PATH"
 
 uv venv /tmp/.venv
 source /tmp/.venv/bin/activate
