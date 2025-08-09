@@ -110,7 +110,8 @@ echo "Starting Open WebUI..."
 export WEBUI_SECRET_KEY="${WEBUI_SECRET_KEY:-$(openssl rand -hex 32)}"
 
 # Start Open WebUI in background
-/app/backend/start.sh &
+# deactivate uv
+deactivate && /app/backend/start.sh &
 WEBUI_PID=$!
 
 # Wait for Open WebUI process
