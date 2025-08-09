@@ -104,6 +104,7 @@ WEBUI_PID=$!
 # wait $WEBUI_PID
 
 source /add_bash_util.sh
+. "$NVM_DIR/nvm.sh"
 
 gh_install caddyserver/caddy linux_amd64.tar.gz /tmp/caddy.tar.gz
 mkdir -p /tmp/caddy

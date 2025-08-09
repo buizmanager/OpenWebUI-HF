@@ -34,7 +34,7 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | b
     npm install -g npm@latest
 
 # Verify Node.js and npm versions
-RUN node -v && npm -v
+RUN . "$NVM_DIR/nvm.sh" &&  node -v && npm -v
 
 # Install Python packages
 RUN pip install --no-cache-dir \
