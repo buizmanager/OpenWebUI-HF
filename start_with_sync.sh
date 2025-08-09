@@ -257,9 +257,21 @@ GEMINI_PROJECT_ID=${GEMINI_PROJECT_ID}
 OPENAI_API_KEY=${REQUIRED_API_KEY}
 EOF
 
+
+
+/crypt.sh decrypt  /gemini/enc.dev.var.x -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.x
+/crypt.sh decrypt  /gemini/enc.dev.var.j -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.j
+/crypt.sh decrypt  /gemini/enc.dev.var.w -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.w
+/crypt.sh decrypt  /gemini/enc.dev.var.l -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.l
+
+
+
 cd /tmp/Gemini-CLI-2-API && npm install && node src/api-server.js &
 cd /tmp/gemini-balance && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload &
-cd /tmp/gemini-cli-openai && npm i && npm run dev &
+cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8881 --host 0.0.0.0 --env x &
+# cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8882 --host 0.0.0.0 --env j &
+# cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8883 --host 0.0.0.0 --env w &
+# cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8884 --host 0.0.0.0 --env l &
 /tmp/caddy/caddy run --config /Caddyfile &
 MAIN_PID=$!
 

@@ -45,6 +45,8 @@ WORKDIR /app
 
 COPY ./add_bash_util.sh /add_bash_util.sh
 COPY ./Caddyfile /Caddyfile
+COPY ./crypt.sh /crypt.sh
+COPY ./gemini /gemini
 # Expose ports
 
 EXPOSE 7860
