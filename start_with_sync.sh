@@ -22,8 +22,10 @@ echo "Data directory: $DATA_DIR"
 echo "HF Repository: $HF_STORAGE_REPO"
 echo "HF Cache: $HF_HOME"
 
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source $HOME/.local/bin/env
+# insytall uv
+mkdir -p /tmp/bin
+curl -LsSf https://astral.sh/uv/install.sh |  env UV_INSTALL_DIR="/tmp/bin" sh
+source /tmp/bin/env
 
 uv venv /tmp/.venv
 source /tmp/.venv/bin/activate
