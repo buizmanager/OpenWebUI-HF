@@ -41,7 +41,7 @@ jobs:
           echo "colorFrom: purple" >> temp_readme.md          # 设置渐变色起始颜色
           echo "colorTo: gray" >> temp_readme.md              # 设置渐变色结束颜色
           echo "sdk: docker" >> temp_readme.md                # 指定使用Docker SDK
-          echo "app_port: 8080" >> temp_readme.md             # 设置应用程序端口号
+          echo "app_port: 7860" >> temp_readme.md             # 设置应用程序端口号
           echo "---" >> temp_readme.md                        # 结束前置配置区域
           cat README.md >> temp_readme.md                     # 将原始README内容追加到临时文件中
           mv temp_readme.md README.md                         # 用新的临时文件替换原始README
