@@ -22,6 +22,15 @@ echo "Data directory: $DATA_DIR"
 echo "HF Repository: $HF_STORAGE_REPO"
 echo "HF Cache: $HF_HOME"
 
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+
+uv venv /tmp/.venv
+source /tmp/.venv/bin/activate
+uv pip install --no-cache-dir \
+    huggingface_hub \
+    datasets
+
 # Create all necessary directories
 mkdir -p "$DATA_DIR" "$HF_HOME" "$STATIC_DIR" "$UPLOAD_DIR"
 
@@ -117,11 +126,7 @@ git clone https://github.com/waxz/gemini-cli-openai /tmp/gemini-cli-openai
 
 git clone https://github.com/snailyp/gemini-balance.git /tmp/gemini-balance
 
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source $HOME/.local/bin/env
 
-uv venv /tmp/.venv
-source /tmp/.venv/bin/activate
 uv pip install -r /tmp/gemini-balance/requirements.txt
 
 
