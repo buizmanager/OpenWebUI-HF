@@ -29,6 +29,17 @@ curl -LsSf https://astral.sh/uv/install.sh |  env UV_UNMANAGED_INSTALL="/tmp/bin
 #source /tmp/bin/env
 export PATH="/tmp/bin:$PATH"
 
+# set nvm cache directory
+export NPM_CONFIG_CACHE=/tmp/.npm_cache 
+
+
+# Ensure the custom cache directory exists for npm (though /tmp generally is fine)
+# It's good practice to create it, and it will be owned by `appuser` if `USER appuser` is active.
+# No need to mkdir for UV_CACHE_DIR as uv will create it if needed.
+mkdir -p ${NPM_CONFIG_CACHE}
+
+
+
 uv venv /tmp/.venv
 source /tmp/.venv/bin/activate
 uv pip install --no-cache-dir \
@@ -131,7 +142,7 @@ git clone https://github.com/waxz/gemini-cli-openai /tmp/gemini-cli-openai
 
 git clone https://github.com/snailyp/gemini-balance.git /tmp/gemini-balance
 
-
+source /tmp/.venv/bin/activate
 uv pip install -r /tmp/gemini-balance/requirements.txt
 
 
