@@ -150,7 +150,7 @@ tar -xzf /tmp/caddy.tar.gz -C /tmp/caddy
 
 
 # Start the Node.js application
-git clone https://github.com/waxz/Gemini-CLI-2-API.git /tmp/Gemini-CLI-2-API
+git clone https://github.com/waxz/Gemini-CLI-2-API.git /tmp/Gemini-CLI-2-API -b waxz-patch-1
 git clone https://github.com/waxz/gemini-cli-openai /tmp/gemini-cli-openai
 
 git clone https://github.com/snailyp/gemini-balance.git /tmp/gemini-balance
@@ -303,7 +303,8 @@ ${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.l -e GEMINI_AUTH_ENC_PASS  
 
 cd /tmp/Gemini-CLI-2-API && npm install && node src/api-server.js &
 cd /tmp/gemini-balance && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload &
-cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8881 --host 0.0.0.0 --env x &
+cd /tmp/gemini-cli-openai && npm i
+cd /tmp/gemini-cli-openai && cp /tmp/gemini-cli-openai/.dev.var.x .dev.var  && npx wrangler dev --port 8881 --host 0.0.0.0 &
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8882 --host 0.0.0.0 --env j &
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8883 --host 0.0.0.0 --env w &
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8884 --host 0.0.0.0 --env l &

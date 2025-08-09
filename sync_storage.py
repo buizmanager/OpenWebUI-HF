@@ -375,6 +375,7 @@ This repository is automatically managed by the Open WebUI sync system.
             if not current_files:
                 logger.warning("Repository is empty or inaccessible. Nothing to prune.")
                 return
+            metadata = self._get_metadata()
 
             logger.info(f"Found {len(current_files)} files to preserve.")
 
@@ -382,6 +383,9 @@ This repository is automatically managed by the Open WebUI sync system.
             with tempfile.TemporaryDirectory() as tmpdir:
                 logger.info(f"Step 2/5: Downloading current files to a temporary location...")
                 for file_path in current_files:
+                    if file_path not in metadata["archives"]:
+                        logger.info(f"Skipping {file_path} (not in archive)")
+                        continue
                     self.api.hf_hub_download(
                         repo_id=self.repo_id,
                         filename=file_path,
@@ -390,7 +394,6 @@ This repository is automatically managed by the Open WebUI sync system.
                         local_dir=tmpdir,
                         local_dir_use_symlinks=False
                     )
-                
                 # 3. Delete the entire repository
                 logger.warning(f"Step 3/5: Deleting repository '{self.repo_id}'...")
                 delete_repo(self.repo_id, repo_type="dataset", token=self.token)
