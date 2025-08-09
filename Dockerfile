@@ -24,12 +24,6 @@ RUN groupadd --system appuser
 # -g appuser: Set the primary group for the user
 RUN useradd --system -m -s /bin/bash -g appuser appuser
 
-# Switch to the new user
-USER appuser
-
-# Set environment variables for the user (optional)
-ENV HOME=/home/appuser
-
 
 # Install nvm (Node Version Manager) and then use it to install Node.js and npm
 # This ensures a clean and controlled Node.js/npm environment
@@ -84,5 +78,10 @@ EXPOSE 7860
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s \
   CMD curl -f http://localhost:7860/ || exit 1
 
+# Switch to the new user
+USER appuser
+
+# Set environment variables for the user (optional)
+ENV HOME=/home/appuser
 # Start with sync
 ENTRYPOINT ["/start.sh"]
