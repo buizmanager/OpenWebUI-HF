@@ -103,7 +103,3 @@ create_user() {
 
     echo "User $USERNAME created and added to sudo and docker groups."
 }
-
-# reset cursor
-# https://unix.stackexchange.com/questions/6890/what-is-making-my-cursor-randomly-disappear-when-using-gnome-teminal
-tput cnorm
