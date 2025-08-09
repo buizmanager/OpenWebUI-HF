@@ -279,7 +279,7 @@ FILES_USER_ISOLATION_ENABLED=true
 ##########################################################################
 EOF
 
-cat << EOF | tee /tmp/gemini-cli-openai/.dev.vars
+cat << EOF | tee /tmp/gemini-cli-openai/.dev.vars.test
 # Required: OAuth2 credentials JSON from Gemini CLI authentication
 GCP_SERVICE_ACCOUNT=${GCP_SERVICE_ACCOUNT}
 # Optional: Google Cloud Project ID (auto-discovered if not set)
