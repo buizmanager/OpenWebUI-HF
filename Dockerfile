@@ -64,19 +64,24 @@ ENV DATA_DIR=/tmp/open-webui-data
 ENV STATIC_DIR=/tmp/static
 
 # Copy sync scripts
-COPY sync_storage.py /app/sync_storage.py
-COPY start_with_sync.sh /start.sh
+COPY sync_storage.py ${HOME}/sync_storage.py
+COPY start_with_sync.sh ${HOME}/start_with_sync.sh
 
-# Make scripts executable
-RUN chmod +x /app/sync_storage.py /start.sh
+
+ENV SYNC_STORAGE=${HOME}/sync_storage.py
+
 
 # Set working directory
 # WORKDIR /app
 
-COPY ./add_bash_util.sh /add_bash_util.sh
-COPY ./Caddyfile /Caddyfile
-COPY ./crypt.sh /crypt.sh
-COPY ./gemini /gemini
+COPY ./add_bash_util.sh ${HOME}/add_bash_util.sh
+COPY ./Caddyfile ${HOME}/Caddyfile
+COPY ./crypt.sh ${HOME}/crypt.sh
+COPY ./gemini ${HOME}/gemini
+
+# Make scripts executable
+RUN chmod +x ${HOME}/*.py ${HOME}/*.sh
+
 # Expose ports
 
 EXPOSE 7860
@@ -88,4 +93,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s \
 
 
 # Start with sync
-ENTRYPOINT ["/start.sh"]
+ENTRYPOINT ["/home/appuser/start_with_sync.sh"]

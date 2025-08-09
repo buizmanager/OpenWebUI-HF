@@ -57,7 +57,7 @@ fi
 
 # Download existing data on startup
 echo "Syncing data from Hugging Face..."
-python3 /app/sync_storage.py download
+python3 ${HOME}/sync_storage.py download
 
 # Function to handle graceful shutdown
 cleanup() {
@@ -66,7 +66,7 @@ cleanup() {
     # Upload final data state
     if [ -n "$HF_TOKEN" ]; then
         echo "Uploading final data state..."
-        python3 /app/sync_storage.py upload
+        python3 ${HOME}/sync_storage.py upload
     fi
     
     # Kill background processes
@@ -85,7 +85,7 @@ background_sync() {
         while true; do
             sleep $SYNC_INTERVAL
             echo "Periodic sync to Hugging Face..."
-            python3 /app/sync_storage.py upload
+            python3 ${HOME}/sync_storage.py upload
         done
     else
         echo "Skipping background sync - no HF_TOKEN"
@@ -112,7 +112,7 @@ WEBUI_PID=$!
 # Wait for Open WebUI process
 # wait $WEBUI_PID
 
-source /add_bash_util.sh
+source ${HOME}/add_bash_util.sh
 . "$NVM_DIR/nvm.sh"
 
 gh_install caddyserver/caddy linux_amd64.tar.gz /tmp/caddy.tar.gz
@@ -265,10 +265,10 @@ EOF
 
 
 
-/crypt.sh decrypt  /gemini/enc.dev.var.x -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.x
-/crypt.sh decrypt  /gemini/enc.dev.var.j -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.j
-/crypt.sh decrypt  /gemini/enc.dev.var.w -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.w
-/crypt.sh decrypt  /gemini/enc.dev.var.l -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.l
+${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.x -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.x
+${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.j -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.j
+${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.w -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.w
+${HOME}/crypt.sh decrypt  ${HOME}/gemini/enc.dev.var.l -e GEMINI_AUTH_ENC_PASS  -o /tmp/gemini-cli-openai/.dev.var.l
 
 
 
@@ -278,7 +278,7 @@ cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8881 --host 0.0.0.
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8882 --host 0.0.0.0 --env j &
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8883 --host 0.0.0.0 --env w &
 # cd /tmp/gemini-cli-openai && npm i && npx wrangler dev --port 8884 --host 0.0.0.0 --env l &
-/tmp/caddy/caddy run --config /Caddyfile &
+/tmp/caddy/caddy run --config ${HOME}/Caddyfile &
 MAIN_PID=$!
 
 # Wait for caddy process
