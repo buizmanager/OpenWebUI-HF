@@ -37,7 +37,9 @@ export NPM_CONFIG_CACHE=/tmp/.npm_cache
 # It's good practice to create it, and it will be owned by `appuser` if `USER appuser` is active.
 # No need to mkdir for UV_CACHE_DIR as uv will create it if needed.
 mkdir -p ${NPM_CONFIG_CACHE}
-
+source ${HOME}/add_bash_util.sh
+source "${NVM_DIR}/nvm.sh"
+node -v && npm -v
 
 
 uv venv /tmp/.venv
@@ -128,8 +130,7 @@ WEBUI_PID=$!
 # Wait for Open WebUI process
 # wait $WEBUI_PID
 
-source ${HOME}/add_bash_util.sh
-. "$NVM_DIR/nvm.sh"
+
 
 gh_install caddyserver/caddy linux_amd64.tar.gz /tmp/caddy.tar.gz
 mkdir -p /tmp/caddy
