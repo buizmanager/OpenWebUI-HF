@@ -6,8 +6,8 @@ data_directory = "./data"
 host = "0.0.0.0"
 port = 7000
 prefix = "readeck"
-allowed_hosts = ["*"]
-base_url = "https://nxdev-org-open-webui.hf.space/readeck/"
+trusted_proxies = ["127.0.0.1"]
+base_url = "https://nxdev-org-open-webui.hf.space/readeck"
 
 [database]
 source = "sqlite3:data/db.sqlite3"
