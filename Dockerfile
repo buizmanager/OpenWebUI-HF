@@ -76,6 +76,7 @@ COPY --chown=appuser:appuser ./add_bash_util.sh ${HOME}/add_bash_util.sh
 COPY --chown=appuser:appuser ./Caddyfile ${HOME}/Caddyfile
 COPY --chown=appuser:appuser ./crypt.sh ${HOME}/crypt.sh
 COPY --chown=appuser:appuser ./gemini ${HOME}/gemini
+COPY --chown=appuser:appuser ./readeck.toml ${HOME}/readeck.toml
 
 # Make scripts executable
 RUN chmod +x ${HOME}/*.py  ${HOME}/*.sh

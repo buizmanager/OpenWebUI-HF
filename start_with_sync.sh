@@ -142,6 +142,15 @@ WEBUI_PID=$!
 # Wait for Open WebUI process
 # wait $WEBUI_PID
 
+# readeck
+mkdir -p $DATA_DIR/readeck-data
+readeck_url=$(curl -X 'GET' 'https://codeberg.org/api/v1/repos/readeck/readeck/releases/latest' -H 'accept: application/json' | jq -r '.assets[] | .browser_download_url | select(. | endswith("linux-amd64"))')
+echo download readeck from $readeck_url
+wget -q $readeck_url -O $DATA_DIR/readeck-data/readeck
+chmod a+x $DATA_DIR/readeck-data/readeck
+cp ${HOME}/readeck.toml $DATA_DIR/readeck-data/readeck.toml
+echo "Starting readeck..."
+cd $DATA_DIR/readeck-data && ./readeck serve -config ./readeck.toml &
 
 
 gh_install caddyserver/caddy linux_amd64.tar.gz /tmp/caddy.tar.gz

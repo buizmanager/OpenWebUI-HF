@@ -17,6 +17,10 @@
 	handle_path /apiv3/* {
 		reverse_proxy localhost:8881
 	}
+	# readeck
+	handle /readeck/*{
+		reverse_proxy localhost:7000
+	}
 
 	# openweb-ui
 	reverse_proxy localhost:8080

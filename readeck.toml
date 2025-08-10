@@ -1,0 +1,11 @@
+[main]
+log_level = "INFO"
+data_directory = "./data"
+
+[server]
+host = "0.0.0.0"
+port = 7000
+prefix = "readeck"
+
+[database]
+source = "sqlite3:data/db.sqlite3"
